@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: express-app
+  labels:
+    app: express-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: express-app
+  template:
+    metadata:
+      labels:
+        app: express-app
+    spec:
+      containers:
+      - name: express-app
+        image: royabhishek2645/simpleexpress:10
+      - name: mongo
+        image: mongo:latest
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: express-app
+  labels:
+    app: express-app
+spec:
+  type: LoadBalancer
+  selector:
+    app: express-app
+  ports:
+  - protocol: TCP
+    port: 3000
+    targetPort: 3000
+    name: http

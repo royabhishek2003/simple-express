@@ -38,13 +38,11 @@ pipeline {
 
         stage('Deploy To Kubernetes') {
             steps {
-                sshagent(['k8s-ssh']) {
-                    sh '''
-                    ssh -o StrictHostKeyChecking=no ubuntu@13.207.137.217 "
-                    kubectl rollout restart deployment express-app
-                    "
-                    '''
-                }
+                sshagent(credentials: ['k8s-ssh']) {
+    sh '''
+    ssh -o StrictHostKeyChecking=no ubuntu@13.207.137.217 "kubectl rollout restart deployment express-app"
+    '''
+}
             }
         }
     }

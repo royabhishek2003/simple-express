@@ -77,15 +77,19 @@ app.get('/users', async (req,res)=>{
 });
 
 
-mongoose.connect('mongodb://localhost:27017/myapp')
-.then(()=>{
-    console.log('Connected to MongoDB');
-})
-.catch((err)=>{
-    console.error('Error connecting to MongoDB',err);
-});
+const startServer = async () => {
+    try {
+        await mongoose.connect('mongodb://localhost:27017/myapp');
+        console.log('Connected to MongoDB');
 
-app.listen(3000,()=>{
-    console.log('Server is running on port 3000');
-});
+        app.listen(3000, () => {
+            console.log('Server is running on port 3000');
+        });
 
+    } catch (err) {
+        console.log('Mongo not ready. Retrying in 5 seconds...');
+        setTimeout(startServer, 5000);
+    }
+};
+
+startServer();

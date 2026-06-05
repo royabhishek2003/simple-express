@@ -29,7 +29,7 @@ const userSchema = new mongoose.Schema({
 const User = mongoose.model('User', userSchema);
 
 app.get('/',(req,res)=>{
-    res.send('Hello World');
+    res.send('Hello World!');
 });
 
 app.get('/exit',(req,res)=>{
